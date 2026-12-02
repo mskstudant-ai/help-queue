@@ -9,3 +9,5 @@ Q4: Les badges affichent du JSON (id, name, created_at, updated_at) car "$ticket
 Q5: On obtient "The selected topic id is invalid." à cause de la règle "exists:topics,id", car le sujet 99 n'existe pas dans la table topics.
 
 Q6: Le sujet Blade compte 3 tickets (ce nombre change si on relance le seeder, car les sujets sont choisis au hasard).
+
+Q7: La liste contient 8 éléments, l'objet topic contient id, name, created_at et updated_at, et une application mobile pourrait utiliser ces données.
