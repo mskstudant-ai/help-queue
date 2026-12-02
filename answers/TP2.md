@@ -23,3 +23,15 @@ Remarque : avec la version installée (Laravel 13.39), le formulaire envoyé san
 | sans en-tête `Sec-Fetch-Site` | 419 |
 | `Sec-Fetch-Site: cross-site` (autre site) | 419 |
 | `Sec-Fetch-Site: same-origin` (même site) | 302, ticket créé |
+
+## Exercice 5
+
+| Essai | Messages affichés |
+| --- | --- |
+| 1. Formulaire vide | `The name field is required.` et `The topic field is required.` |
+| 2. Nom rempli, sujet vide | `The topic field is required.` |
+| 3. Sujet remplacé par `Cooking` | `The selected topic is invalid.` |
+
+**Question 5.** Le nom tapé reste dans le champ. C'est `value="{{ old('name') }}"` dans `create.blade.php` qui en est responsable : quand la validation échoue, Laravel garde les valeurs envoyées dans la session et `old('name')` les réaffiche.
+
+**Question 6.** Le formulaire est affiché dans le navigateur, donc l'utilisateur peut le modifier avec les outils de développement, ou envoyer une requête sans passer par le formulaire (avec `curl` par exemple). Seul le serveur est sous notre contrôle. Ici, `Rule::in(Ticket::TOPICS)` refuse `Cooking`, et aucun ticket n'est créé.
