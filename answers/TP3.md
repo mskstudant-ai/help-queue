@@ -6,7 +6,7 @@ Q3: Il y a 6 personnes devant moi, et c'est correct car mon ticket est le 7e dan
 
 Q4: Les badges affichent du JSON (id, name, created_at, updated_at) car "$ticket->topic" n'est plus un texte mais un objet Topic.
 
-Q5: On obtient "The selected topic id is invalid." à cause de la règle "exists:topics,id", car le sujet 99 n'existe pas dans la table topics.
+Q5: On obtient "The selected topic id is invalid." ("topic" au lieu de "topic id" après le bonus) à cause de la règle "exists:topics,id", car le sujet 99 n'existe pas dans la table topics.
 
 Q6: Le sujet Blade compte 3 tickets (ce nombre change si on relance le seeder, car les sujets sont choisis au hasard).
 
