@@ -70,3 +70,7 @@ Résultat avec `Route::resource` :
 **Question 8.** Les deux listes sont identiques : mêmes méthodes HTTP, mêmes adresses, mêmes noms et mêmes méthodes du contrôleur. Seul le fichier `routes/web.php` a changé : une seule instruction remplace les cinq routes.
 
 `Route::resource` fonctionne sans autre modification parce que le contrôleur suit déjà les conventions de Laravel : les méthodes s'appellent `index`, `create`, `store`, `show` et `destroy`, et le paramètre `$ticket` correspond à `{ticket}`, que Laravel déduit de `tickets`. Les noms de routes (`tickets.index`, etc.) sont aussi ceux que nous utilisions dans les vues. De plus, `Route::resource` place `create` avant `{ticket}`, ce qui évite le problème de la question 3.
+
+## Bonus
+
+`/tickets?topic=Git` n'affiche que les tickets du sujet Git. Dans la méthode `index`, `$request->query('topic')` lit la valeur dans l'adresse, puis `where('topic', $topic)` filtre la requête si un sujet est donné. Dans la vue, une boucle sur `Ticket::TOPICS` crée un lien par sujet, et le lien `All` réaffiche toute la file.
