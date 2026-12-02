@@ -1,22 +1,29 @@
 @extends('layouts.app')
+
 @section('title', 'Queue')
+
 @section('content')
-<h1>Help queue</h1>
-<p>
-<a href="{{ route('tickets.index') }}">All</a>
-@foreach ($topics as $topic)
-· <a href="{{ route('tickets.index', ['topic' => $topic]) }}">{{ $topic }}</a>
-@endforeach
-</p>
-<p>{{ $tickets->count() }} waiting</p>
-@forelse ($tickets as $ticket)
-<article class="ticket">
-<strong>{{ $loop->iteration }}. {{ $ticket->name }}</strong>
-<span class="topic">{{ $ticket->topic }}</span>
-<p>{{ $ticket->description }}</p>
-<a href="{{ route('tickets.show', $ticket) }}">Details</a>
-</article>
-@empty
-<p>Nobody is waiting.</p>
-@endforelse
+    <h1>Help queue</h1>
+
+    <p>
+        @foreach ($topics as $topic)
+            <a class="topic" href="{{ route('topics.show', $topic) }}">{{ $topic->name }} ({{ $topic->tickets_count }})</a>
+        @endforeach
+    </p>
+
+    <h2>Being helped</h2>
+    @forelse ($helping as $ticket)
+        @include('tickets._card', ['ticket' => $ticket])
+    @empty
+        <p>Nobody right now.</p>
+    @endforelse
+
+    <h2>Waiting ({{ $waiting->count() }})</h2>
+    @forelse ($waiting as $ticket)
+        @include('tickets._card', ['ticket' => $ticket, 'position' => $loop->iteration])
+    @empty
+        <p>Nobody is waiting.</p>
+    @endforelse
+
+    <p>{{ $doneCount }} solved so far.</p>
 @endsection
