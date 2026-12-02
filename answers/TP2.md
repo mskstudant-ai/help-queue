@@ -35,3 +35,10 @@ Remarque : avec la version installée (Laravel 13.39), le formulaire envoyé san
 **Question 5.** Le nom tapé reste dans le champ. C'est `value="{{ old('name') }}"` dans `create.blade.php` qui en est responsable : quand la validation échoue, Laravel garde les valeurs envoyées dans la session et `old('name')` les réaffiche.
 
 **Question 6.** Le formulaire est affiché dans le navigateur, donc l'utilisateur peut le modifier avec les outils de développement, ou envoyer une requête sans passer par le formulaire (avec `curl` par exemple). Seul le serveur est sous notre contrôle. Ici, `Rule::in(Ticket::TOPICS)` refuse `Cooking`, et aucun ticket n'est créé.
+
+## Exercice 6
+
+**Question 7.** Le formulaire de suppression contient deux champs cachés :
+
+- `_token`, ajouté par `@csrf` : le jeton secret qui prouve que la requête vient bien de notre application.
+- `_method`, avec la valeur `DELETE`, ajouté par `@method('DELETE')` : un formulaire HTML ne sait envoyer que GET ou POST. Le navigateur envoie donc un POST, et Laravel lit `_method` pour le traiter comme une requête DELETE et trouver la route `tickets.destroy`.
