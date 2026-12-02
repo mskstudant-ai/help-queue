@@ -42,3 +42,31 @@ Remarque : avec la version installée (Laravel 13.39), le formulaire envoyé san
 
 - `_token`, ajouté par `@csrf` : le jeton secret qui prouve que la requête vient bien de notre application.
 - `_method`, avec la valeur `DELETE`, ajouté par `@method('DELETE')` : un formulaire HTML ne sait envoyer que GET ou POST. Le navigateur envoie donc un POST, et Laravel lit `_method` pour le traiter comme une requête DELETE et trouver la route `tickets.destroy`.
+
+## Exercice 7
+
+Résultat de `php artisan route:list --path=tickets` avec les cinq routes séparées :
+
+```text
+  GET|HEAD   tickets ...................................... tickets.index › TicketController@index
+  POST       tickets ...................................... tickets.store › TicketController@store
+  GET|HEAD   tickets/create ............................. tickets.create › TicketController@create
+  GET|HEAD   tickets/{ticket} ............................... tickets.show › TicketController@show
+  DELETE     tickets/{ticket} ......................... tickets.destroy › TicketController@destroy
+                                                                                Showing [5] routes
+```
+
+Résultat avec `Route::resource` :
+
+```text
+  GET|HEAD   tickets ...................................... tickets.index › TicketController@index
+  POST       tickets ...................................... tickets.store › TicketController@store
+  GET|HEAD   tickets/create ............................. tickets.create › TicketController@create
+  GET|HEAD   tickets/{ticket} ............................... tickets.show › TicketController@show
+  DELETE     tickets/{ticket} ......................... tickets.destroy › TicketController@destroy
+                                                                                Showing [5] routes
+```
+
+**Question 8.** Les deux listes sont identiques : mêmes méthodes HTTP, mêmes adresses, mêmes noms et mêmes méthodes du contrôleur. Seul le fichier `routes/web.php` a changé : une seule instruction remplace les cinq routes.
+
+`Route::resource` fonctionne sans autre modification parce que le contrôleur suit déjà les conventions de Laravel : les méthodes s'appellent `index`, `create`, `store`, `show` et `destroy`, et le paramètre `$ticket` correspond à `{ticket}`, que Laravel déduit de `tickets`. Les noms de routes (`tickets.index`, etc.) sont aussi ceux que nous utilisions dans les vues. De plus, `Route::resource` place `create` avant `{ticket}`, ce qui évite le problème de la question 3.
