@@ -5,3 +5,5 @@ Q2: Le scope produit cette requête, qui prend les tickets en attente triés par
 Q3: Il y a 6 personnes devant moi, et c'est correct car mon ticket est le 7e dans la section Waiting.
 
 Q4: Les badges affichent du JSON (id, name, created_at, updated_at) car "$ticket->topic" n'est plus un texte mais un objet Topic.
+
+Q5: On obtient "The selected topic id is invalid." à cause de la règle "exists:topics,id", car le sujet 99 n'existe pas dans la table topics.
