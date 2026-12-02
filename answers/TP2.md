@@ -74,3 +74,9 @@ Résultat avec `Route::resource` :
 ## Bonus
 
 `/tickets?topic=Git` n'affiche que les tickets du sujet Git. Dans la méthode `index`, `$request->query('topic')` lit la valeur dans l'adresse, puis `where('topic', $topic)` filtre la requête si un sujet est donné. Dans la vue, une boucle sur `Ticket::TOPICS` crée un lien par sujet, et le lien `All` réaffiche toute la file.
+
+## Questions de fin de TP
+
+1. `/tickets/create` répondait 404 parce que la route `/tickets/{ticket}` était placée avant. Laravel prenait `create` pour l'identifiant d'un ticket, ne le trouvait pas et répondait 404.
+2. `@csrf` protège contre les attaques CSRF, où un autre site envoie une requête à notre application avec la session de l'utilisateur. Sans jeton valide, l'erreur est 419 Page Expired (voir la remarque de la question 4 pour Laravel 13).
+3. Le formulaire limite seulement ce que le navigateur affiche. L'utilisateur peut modifier la page ou envoyer directement une requête, donc seul le serveur peut garantir que les données enregistrées sont correctes.
