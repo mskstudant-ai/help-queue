@@ -18,7 +18,9 @@ class TicketFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->firstName(),
+            'topic' => fake()->randomElement(Ticket::TOPICS),
+            'description' => fake()->sentence(),
         ];
     }
 }
